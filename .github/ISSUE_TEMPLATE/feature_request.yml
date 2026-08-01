@@ -1,0 +1,38 @@
+name: Feature request
+description: Suggest a new game, ranking feature, or product improvement
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: Describe the outcome you want. Link related items from ROADMAP.md when relevant.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / opportunity
+      description: What user need does this address?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Games
+        - Leaderboards / ranking
+        - Auth / profiles
+        - Performance / SEO
+        - Accessibility
+        - Infrastructure
+        - Other
+    validations:
+      required: true
