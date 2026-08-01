@@ -21,7 +21,7 @@ export default function GamesPage() {
       <div className="mt-16 grid gap-px overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.08] sm:grid-cols-3">
         {[["01", "Play", "Pick a discipline and complete a scored run."], ["02", "Improve", "Personal bests stay saved on this device."], ["03", "Challenge", "Share a result link and invite a rematch."]].map(([number, title, copy]) => (
           <div key={number} className="bg-[#0d0f13] p-6">
-            <p className="font-mono text-xs text-zinc-600">{number}</p>
+            <p className="font-mono text-xs text-zinc-500">{number}</p>
             <h2 className="mt-8 font-semibold">{title}</h2>
             <p className="mt-2 text-sm leading-6 text-zinc-500">{copy}</p>
           </div>

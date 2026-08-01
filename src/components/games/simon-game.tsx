@@ -147,28 +147,29 @@ export function SimonGame({ initialBest = null }: { initialBest?: number | null 
         <span>{best === null ? "No personal best yet" : `PB ${Math.round(best)} steps`}</span>
       </div>
       <div className="card rounded-2xl p-5 sm:p-8">
-        <div className="mb-8 text-center">
+        <div className="mb-8 text-center" aria-live="polite">
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-rose-300">
-            {phase === "showing" ? "Playing sequence" : phase === "input" ? "Repeat sequence" : "Ready"}
+            {phase === "showing" ? "Watch carefully" : phase === "input" ? "Your turn" : "Ready"}
           </p>
           <h2 className="mt-3 text-3xl font-semibold tracking-tight">
             {phase === "idle" ? "Follow the pattern" : status}
           </h2>
-          <p className="mt-3 text-sm text-zinc-500">
+          <p className="mt-3 text-sm text-zinc-400">
             {phase === "idle"
               ? "Each clear round adds one step. One wrong pad ends the run. Input is locked while the sequence plays."
               : `Highest completed: ${highestLevel}`}
           </p>
         </div>
-        <div className="mx-auto grid max-w-md grid-cols-2 gap-3 sm:gap-4">
+        <div className="mx-auto grid max-w-md grid-cols-2 gap-3 sm:gap-4" role="group" aria-label="Simon pads">
           {PADS.map((pad) => (
             <button
               key={pad.id}
               type="button"
               disabled={phase !== "input"}
               onClick={() => void handlePad(pad.id)}
-              className={`min-h-28 rounded-2xl border border-white/10 font-semibold transition disabled:cursor-not-allowed disabled:opacity-70 sm:min-h-32 ${pad.className} ${
-                activePad === pad.id ? pad.active : ""
+              aria-label={`${pad.label} pad`}
+              className={`min-h-28 rounded-2xl border border-white/10 font-semibold transition duration-150 disabled:cursor-not-allowed disabled:opacity-70 sm:min-h-32 ${pad.className} ${
+                activePad === pad.id ? `${pad.active} scale-[0.98]` : ""
               }`}
             >
               {pad.label}
@@ -180,7 +181,7 @@ export function SimonGame({ initialBest = null }: { initialBest?: number | null 
             <button type="button" onClick={start} className="button-primary">Start sequence</button>
           </div>
         ) : (
-          <p className="mt-8 text-center text-xs uppercase tracking-[0.18em] text-zinc-600">
+          <p className="mt-8 text-center text-xs uppercase tracking-[0.18em] text-zinc-500">
             Correct inputs {totalCorrectInputs}
           </p>
         )}

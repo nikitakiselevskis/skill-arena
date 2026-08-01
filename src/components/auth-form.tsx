@@ -48,23 +48,23 @@ export function AuthForm({
         <div className="grid gap-5 sm:grid-cols-2">
           <label className="block text-sm text-zinc-300">
             Username
-            <input name="username" defaultValue={state.fields?.username} required minLength={3} maxLength={20} pattern="[A-Za-z0-9_]+" autoComplete="username" className="mt-2 w-full rounded-xl border border-white/10 bg-white/[0.035] px-4 py-3 text-white outline-none placeholder:text-zinc-700 focus:border-lime-300/50" placeholder="player_one" />
-            <span className="mt-1.5 block text-xs text-zinc-600">3–20 letters, numbers, or _</span>
+            <input name="username" defaultValue={state.fields?.username} required minLength={3} maxLength={20} pattern="[A-Za-z0-9_]+" autoComplete="username" className="mt-2 w-full rounded-xl border border-white/10 bg-white/[0.035] px-4 py-3 text-white outline-none placeholder:text-zinc-500 focus:border-lime-300/50" placeholder="player_one" />
+            <span className="mt-1.5 block text-xs text-zinc-500">3–20 letters, numbers, or _</span>
           </label>
           <label className="block text-sm text-zinc-300">
             Display name
-            <input name="displayName" defaultValue={state.fields?.displayName} required maxLength={40} autoComplete="name" className="mt-2 w-full rounded-xl border border-white/10 bg-white/[0.035] px-4 py-3 text-white outline-none placeholder:text-zinc-700 focus:border-lime-300/50" placeholder="Player One" />
+            <input name="displayName" defaultValue={state.fields?.displayName} required maxLength={40} autoComplete="name" className="mt-2 w-full rounded-xl border border-white/10 bg-white/[0.035] px-4 py-3 text-white outline-none placeholder:text-zinc-500 focus:border-lime-300/50" placeholder="Player One" />
           </label>
         </div>
       )}
 
       <label className="block text-sm text-zinc-300">
         Email
-        <input type="email" name="email" defaultValue={state.fields?.email} required autoComplete="email" className="mt-2 w-full rounded-xl border border-white/10 bg-white/[0.035] px-4 py-3 text-white outline-none placeholder:text-zinc-700 focus:border-lime-300/50" placeholder="you@example.com" />
+        <input type="email" name="email" defaultValue={state.fields?.email} required autoComplete="email" className="mt-2 w-full rounded-xl border border-white/10 bg-white/[0.035] px-4 py-3 text-white outline-none placeholder:text-zinc-500 focus:border-lime-300/50" placeholder="you@example.com" />
       </label>
       <label className="block text-sm text-zinc-300">
         Password
-        <input type="password" name="password" required minLength={signup ? 8 : 1} maxLength={72} autoComplete={signup ? "new-password" : "current-password"} className="mt-2 w-full rounded-xl border border-white/10 bg-white/[0.035] px-4 py-3 text-white outline-none placeholder:text-zinc-700 focus:border-lime-300/50" placeholder={signup ? "At least 8 characters" : "Your password"} />
+        <input type="password" name="password" required minLength={signup ? 8 : 1} maxLength={72} autoComplete={signup ? "new-password" : "current-password"} className="mt-2 w-full rounded-xl border border-white/10 bg-white/[0.035] px-4 py-3 text-white outline-none placeholder:text-zinc-500 focus:border-lime-300/50" placeholder={signup ? "At least 8 characters" : "Your password"} />
       </label>
 
       {signup && (
@@ -77,7 +77,7 @@ export function AuthForm({
                 <span className={`grid aspect-square place-items-center rounded-xl border border-white/10 bg-gradient-to-br font-semibold text-black transition peer-checked:border-white peer-checked:ring-2 peer-checked:ring-lime-300/50 ${avatars[key].gradient}`}>
                   {avatars[key].glyph}
                 </span>
-                <span className="mt-1 block text-center text-[10px] text-zinc-600">{avatars[key].label}</span>
+                <span className="mt-1 block text-center text-[10px] text-zinc-500">{avatars[key].label}</span>
               </label>
             ))}
           </div>

@@ -1,11 +1,18 @@
 import type { Metadata } from "next";
+import dynamic from "next/dynamic";
+import { GameArenaLoading } from "@/components/game-arena-loading";
 import { GameLayout } from "@/components/game-layout";
-import { MultiReactionGame } from "@/components/games/multi-reaction-game";
 import { getPersonalBest } from "@/lib/supabase/queries";
+
+const MultiReactionGame = dynamic(
+  () => import("@/components/games/multi-reaction-game").then((module) => module.MultiReactionGame),
+  { loading: () => <GameArenaLoading /> },
+);
 
 export const metadata: Metadata = {
   title: "Multi Reaction",
-  description: "Average your reaction time across ten precise rounds.",
+  description: "Average ten clean reaction starts while surviving false starts.",
+  alternates: { canonical: "/games/multi-reaction" },
 };
 
 export default async function MultiReactionPage() {
@@ -14,7 +21,7 @@ export default async function MultiReactionPage() {
     <GameLayout
       eyebrow="Endurance / 10 rounds"
       title="Multi Reaction"
-      description="Complete ten valid reaction starts. Click only after the arena turns green. A false start restarts the current round, not the entire run."
+      description="Complete ten valid reaction times. False starts only restart the current round."
     >
       <MultiReactionGame initialBest={best} />
     </GameLayout>

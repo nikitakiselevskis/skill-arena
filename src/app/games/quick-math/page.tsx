@@ -1,11 +1,18 @@
 import type { Metadata } from "next";
+import dynamic from "next/dynamic";
+import { GameArenaLoading } from "@/components/game-arena-loading";
 import { GameLayout } from "@/components/game-layout";
-import { QuickMathGame } from "@/components/games/quick-math-game";
 import { getPersonalBest } from "@/lib/supabase/queries";
+
+const QuickMathGame = dynamic(
+  () => import("@/components/games/quick-math-game").then((module) => module.QuickMathGame),
+  { loading: () => <GameArenaLoading /> },
+);
 
 export const metadata: Metadata = {
   title: "Quick Math",
-  description: "Solve as many mental math problems as you can in thirty seconds.",
+  description: "Answer as many arithmetic problems as you can in thirty seconds.",
+  alternates: { canonical: "/games/quick-math" },
 };
 
 export default async function QuickMathPage() {
@@ -14,7 +21,7 @@ export default async function QuickMathPage() {
     <GameLayout
       eyebrow="Focus / 30 seconds"
       title="Quick Math"
-      description="Answer addition, subtraction, and multiplication problems as quickly as you can. Only correct answers count toward your score."
+      description="Thirty seconds of rapid mental arithmetic. Only correct answers count toward your score."
     >
       <QuickMathGame initialBest={best} />
     </GameLayout>

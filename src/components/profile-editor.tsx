@@ -30,7 +30,7 @@ export function ProfileEditor({ displayName, avatarKey }: { displayName: string;
         </label>
         <fieldset className="mt-5">
           <legend className="text-sm text-zinc-400">Avatar</legend>
-          <div className="mt-3 grid grid-cols-6 gap-2">
+          <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-6">
             {avatarKeys.map((key) => (
               <label key={key} className="cursor-pointer">
                 <input type="radio" name="avatarKey" value={key} defaultChecked={avatarKey === key} className="peer sr-only" />

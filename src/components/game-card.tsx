@@ -15,7 +15,7 @@ export function GameCard({ game }: { game: GameInfo }) {
           <span className="grid size-11 place-items-center rounded-xl border border-white/10 bg-black/20">
             <Icon className="size-5" aria-hidden="true" />
           </span>
-          <ArrowUpRight className="size-5 text-zinc-600 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
+          <ArrowUpRight className="size-5 text-zinc-500 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
         </div>
         <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500">{game.eyebrow}</p>
         <h3 className="text-2xl font-semibold tracking-tight">{game.name}</h3>

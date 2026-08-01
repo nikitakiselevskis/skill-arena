@@ -56,7 +56,7 @@ export function ResultSummary({ title, result, game, stats, onRestart, saveState
       <div className="mt-7 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-white/[0.08] bg-white/[0.08] sm:grid-cols-3">
         {stats.map((stat) => (
           <div key={stat.label} className="bg-[#0d0f13] p-4">
-            <p className="text-xs text-zinc-600">{stat.label}</p>
+            <p className="text-xs text-zinc-500">{stat.label}</p>
             <p className="mt-1 font-mono text-sm text-zinc-200">{stat.value}</p>
           </div>
         ))}

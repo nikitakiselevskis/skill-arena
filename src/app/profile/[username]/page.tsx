@@ -36,8 +36,8 @@ export default async function PublicProfilePage({ params }: { params: Promise<{ 
       </div>
 
       <div className="grid gap-px border-b border-white/[0.08] bg-white/[0.08] sm:grid-cols-2">
-        <div className="bg-[#08090c] py-8 sm:px-5"><p className="text-xs text-zinc-600">Total games played</p><p className="mt-2 font-mono text-2xl">{totalGames}</p></div>
-        <div className="bg-[#08090c] py-8 sm:px-5"><p className="text-xs text-zinc-600">Ranked disciplines</p><p className="mt-2 font-mono text-2xl">{bests.length} / {games.length}</p></div>
+        <div className="bg-[#08090c] py-8 sm:px-5"><p className="text-xs text-zinc-500">Total games played</p><p className="mt-2 font-mono text-2xl">{totalGames}</p></div>
+        <div className="bg-[#08090c] py-8 sm:px-5"><p className="text-xs text-zinc-500">Ranked disciplines</p><p className="mt-2 font-mono text-2xl">{bests.length} / {games.length}</p></div>
       </div>
 
       <section className="mt-16">
@@ -51,8 +51,8 @@ export default async function PublicProfilePage({ params }: { params: Promise<{ 
                 <Icon className="size-5 text-zinc-500" />
                 <p className="mt-10 text-sm text-zinc-500">{game.name}</p>
                 <p className="mt-2 font-mono text-2xl">{best ? formatScore(game.id, best.score) : "No score"}</p>
-                <p className="mt-2 text-xs text-zinc-600">{ranks[game.id] ? `Global position #${ranks[game.id]}` : "Not ranked"}</p>
-                {best && <p className="mt-5 text-xs text-zinc-700">Set {new Intl.DateTimeFormat("en", { dateStyle: "medium" }).format(new Date(best.achievedAt))}</p>}
+                <p className="mt-2 text-xs text-zinc-500">{ranks[game.id] ? `Global position #${ranks[game.id]}` : "Not ranked"}</p>
+                {best && <p className="mt-5 text-xs text-zinc-500">Set {new Intl.DateTimeFormat("en", { dateStyle: "medium" }).format(new Date(best.achievedAt))}</p>}
               </div>
             );
           })}

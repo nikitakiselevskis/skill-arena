@@ -1,11 +1,18 @@
 import type { Metadata } from "next";
+import dynamic from "next/dynamic";
+import { GameArenaLoading } from "@/components/game-arena-loading";
 import { GameLayout } from "@/components/game-layout";
-import { SimonGame } from "@/components/games/simon-game";
 import { getPersonalBest } from "@/lib/supabase/queries";
+
+const SimonGame = dynamic(
+  () => import("@/components/games/simon-game").then((module) => module.SimonGame),
+  { loading: () => <GameArenaLoading /> },
+);
 
 export const metadata: Metadata = {
   title: "Simon Says",
   description: "Repeat growing memory sequences for as long as you can.",
+  alternates: { canonical: "/games/simon" },
 };
 
 export default async function SimonPage() {

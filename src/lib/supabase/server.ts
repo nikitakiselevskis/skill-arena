@@ -2,6 +2,7 @@ import "server-only";
 
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { cache } from "react";
 import { isSupabaseConfigured, supabaseAnonKey, supabaseUrl } from "@/lib/supabase/config";
 
 export async function createClient() {
@@ -22,9 +23,21 @@ export async function createClient() {
   });
 }
 
-export async function getCurrentUser() {
+export const getCurrentUser = cache(async () => {
   const supabase = await createClient();
   if (!supabase) return null;
   const { data } = await supabase.auth.getUser();
   return data.user;
-}
+});
+
+export const getCurrentProfile = cache(async () => {
+  const supabase = await createClient();
+  const user = await getCurrentUser();
+  if (!supabase || !user) return null;
+  const { data } = await supabase
+    .from("profiles")
+    .select("username, avatar_key, display_name")
+    .eq("id", user.id)
+    .maybeSingle();
+  return data;
+});

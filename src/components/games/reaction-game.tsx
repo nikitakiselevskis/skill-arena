@@ -117,25 +117,45 @@ export function ReactionGame({ initialBest = null }: { initialBest?: number | nu
       <button
         type="button"
         onClick={handleArenaClick}
-        className={`relative grid min-h-[420px] w-full place-items-center overflow-hidden rounded-2xl border transition-colors sm:min-h-[500px] ${
+        aria-label={
           phase === "ready"
-            ? "border-lime-300/40 bg-lime-300 text-[#071006]"
+            ? "Signal ready. Click now."
+            : phase === "waiting"
+              ? "Waiting for signal. Do not click yet."
+              : `${copy[0]}. ${copy[1]}`
+        }
+        className={`relative grid min-h-[360px] w-full place-items-center overflow-hidden rounded-2xl border transition-[background-color,border-color,transform] duration-200 sm:min-h-[480px] ${
+          phase === "ready"
+            ? "border-lime-300/40 bg-lime-300 text-[#071006] scale-[1.01]"
             : phase === "waiting"
               ? "border-amber-200/15 bg-amber-100/[0.035]"
               : "border-white/[0.09] bg-[#101218]"
         }`}
       >
-        <div className="relative px-5 text-center">
-          {phase === "waiting" && <span className="mx-auto mb-7 block size-3 animate-pulse-soft rounded-full bg-amber-200" />}
+        <div className="relative px-5 text-center" aria-live="assertive">
+          {phase === "waiting" && <span className="mx-auto mb-7 block size-3 animate-pulse-soft rounded-full bg-amber-200" aria-hidden="true" />}
           <span className="block text-3xl font-semibold tracking-[-0.04em] sm:text-5xl">{copy[0]}</span>
-          <span className={`mt-3 block text-sm ${phase === "ready" ? "text-black/60" : "text-zinc-500"}`}>{copy[1]}</span>
+          <span className={`mt-3 block text-sm ${phase === "ready" ? "text-black/60" : "text-zinc-400"}`}>{copy[1]}</span>
         </div>
       </button>
       {rounds.length > 0 && (
-        <div className="mt-4 flex gap-2" aria-label="Round progress">
-          {Array.from({ length: 5 }, (_, index) => (
-            <span key={index} className={`h-1 flex-1 rounded-full ${index < rounds.length ? (rounds[index] === null ? "bg-red-400" : "bg-lime-300") : "bg-white/10"}`} />
-          ))}
+        <div className="mt-4 flex gap-2" role="list" aria-label={`Round progress: ${rounds.length} of 5 complete`}>
+          {Array.from({ length: 5 }, (_, index) => {
+            const value = rounds[index];
+            const label = value === undefined
+              ? `Round ${index + 1} pending`
+              : value === null
+                ? `Round ${index + 1} false start`
+                : `Round ${index + 1} ${Math.round(value)} milliseconds`;
+            return (
+              <span
+                key={index}
+                role="listitem"
+                aria-label={label}
+                className={`h-1 flex-1 rounded-full ${index < rounds.length ? (rounds[index] === null ? "bg-red-400" : "bg-lime-300") : "bg-white/10"}`}
+              />
+            );
+          })}
         </div>
       )}
     </div>

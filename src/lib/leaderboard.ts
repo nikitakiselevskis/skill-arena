@@ -1,4 +1,4 @@
-import { gameIdFromSlug, gameIds, scoreDirection, type GameId } from "@/lib/data";
+import { gameIdFromSlug, gameIds, getGame, scoreDirection, type GameId } from "@/lib/data";
 
 export type RankingPeriod = "daily" | "weekly" | "all";
 
@@ -13,14 +13,9 @@ export type LeaderboardRow = {
   isCurrentUser: boolean;
 };
 
-export const gameLabels: Record<GameId, string> = {
-  reaction: "Reaction",
-  aim: "Aim",
-  timing: "Timing",
-  multi_reaction: "Multi Reaction",
-  simon: "Simon Says",
-  quick_math: "Quick Math",
-};
+export const gameLabels = Object.fromEntries(
+  gameIds.map((gameId) => [gameId, getGame(gameId).name]),
+) as Record<GameId, string>;
 
 export function formatScore(gameId: GameId, score: number) {
   switch (gameId) {
