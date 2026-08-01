@@ -63,14 +63,14 @@ export function LiveLeaderboard({
     <section>
       <div className="mb-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <h2 className="text-xl font-semibold">Global standings</h2>
-        <div className="flex rounded-xl border border-white/[0.08] bg-white/[0.025] p-1" role="group" aria-label="Ranking period">
+        <div className="flex rounded-[0.875rem] border border-white/[0.08] bg-white/[0.025] p-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.03)]" role="group" aria-label="Ranking period">
           {periods.map((item) => (
             <button
               type="button"
               key={item.value}
               onClick={() => choosePeriod(item.value)}
               aria-pressed={period === item.value}
-              className={`flex-1 rounded-lg px-3 py-2 text-xs transition sm:flex-none ${period === item.value ? "bg-white text-black" : "text-zinc-400 hover:text-white"}`}
+              className={`flex-1 rounded-[0.7rem] px-3.5 py-2 text-xs tracking-wide transition duration-200 sm:flex-none ${period === item.value ? "bg-white text-black shadow-[0_1px_0_rgba(255,255,255,0.55)_inset]" : "text-zinc-400 hover:bg-white/[0.04] hover:text-white"}`}
             >
               {item.label}
             </button>
@@ -79,13 +79,13 @@ export function LiveLeaderboard({
       </div>
 
       {error && (
-        <div role="alert" className="mb-4 flex items-center gap-2 rounded-xl border border-amber-300/20 bg-amber-300/[0.05] p-4 text-sm text-amber-100">
+        <div role="alert" className="mb-4 flex items-center gap-2 rounded-[0.875rem] border border-amber-300/20 bg-amber-300/[0.05] p-4 text-sm text-amber-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.03)]">
           <AlertCircle className="size-4 shrink-0" aria-hidden="true" /> {error}
         </div>
       )}
 
-      <div className="overflow-hidden rounded-2xl border border-white/[0.08]">
-        <div className="grid grid-cols-[2.5rem_1fr_auto] gap-3 border-b border-white/[0.07] bg-white/[0.025] px-4 py-3 text-xs uppercase tracking-wider text-zinc-500 sm:grid-cols-[3rem_1fr_9rem_8rem] sm:px-6">
+      <div className="overflow-hidden rounded-[1.5rem] border border-white/[0.08] shadow-[0_18px_48px_rgba(0,0,0,0.22),inset_0_1px_0_rgba(255,255,255,0.03)]">
+        <div className="grid grid-cols-[2.5rem_1fr_auto] gap-3 border-b border-white/[0.07] bg-white/[0.025] px-4 py-3.5 text-xs uppercase tracking-[0.14em] text-zinc-500 sm:grid-cols-[3rem_1fr_9rem_8rem] sm:px-6">
           <span>#</span><span>Player</span><span className="hidden sm:block">Achieved</span><span className="text-right">Best</span>
         </div>
         {loading && rows.length === 0 ? (

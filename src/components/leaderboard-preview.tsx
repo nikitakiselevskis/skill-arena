@@ -12,7 +12,7 @@ export function LeaderboardPreview({
   error?: string;
 }) {
   return (
-    <div className="overflow-hidden rounded-2xl border border-white/[0.08]">
+    <div className="overflow-hidden rounded-[1.5rem] border border-white/[0.08] bg-[#0d0f13]/80 shadow-[0_18px_48px_rgba(0,0,0,0.24),inset_0_1px_0_rgba(255,255,255,0.03)]">
       {rows.length ? rows.map((row) => (
         <LeaderboardRowItem
           key={row.userId}
