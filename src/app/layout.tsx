@@ -22,11 +22,11 @@ const siteUrl = getSiteUrl();
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Pulse Arena — Prove your skill.",
+    default: "Pulse Arena — Train faster. Compete globally.",
     template: "%s — Pulse Arena",
   },
   description:
-    "Short, competitive skill games. Sharpen your reactions, climb the rankings, and challenge your friends.",
+    "Competitive browser skill games for reaction, aim, timing, memory, and quick math — with personal bests and public leaderboards.",
   applicationName: "Pulse Arena",
   authors: [{ name: "Pulse Arena" }],
   keywords: [
@@ -35,14 +35,17 @@ export const metadata: Metadata = {
     "skill games",
     "leaderboard",
     "competitive games",
+    "quick math",
+    "simon says",
     "Pulse Arena",
   ],
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "Pulse Arena — Prove your skill.",
-    description: "Play short competitive skill games and own the leaderboard.",
+    title: "Pulse Arena — Train faster. Compete globally.",
+    description:
+      "Short competitive games for reaction, memory, timing, aim, and mental speed.",
     type: "website",
     siteName: "Pulse Arena",
     url: siteUrl,
@@ -50,8 +53,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Pulse Arena — Prove your skill.",
-    description: "Short games. Pure skill. One leaderboard.",
+    title: "Pulse Arena — Train faster. Compete globally.",
+    description: "Short skill games. Personal bests. Public rankings.",
   },
   robots: {
     index: true,

@@ -12,7 +12,7 @@ export function Footer() {
         <p className="leading-6">Built for focus. Scored by skill.</p>
         <div className="flex gap-6">
           <Link href="/games" className="nav-link">Games</Link>
-          <Link href="/leaderboard" className="nav-link">Rankings</Link>
+          <Link href="/leaderboard" className="nav-link">Leaderboards</Link>
         </div>
       </div>
     </footer>

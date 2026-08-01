@@ -6,7 +6,7 @@ import { getCurrentProfile, getCurrentUser } from "@/lib/supabase/server";
 
 const links = [
   { href: "/games", label: "Games" },
-  { href: "/leaderboard", label: "Leaderboard" },
+  { href: "/leaderboard", label: "Leaderboards" },
 ];
 
 export async function Header() {
@@ -28,6 +28,11 @@ export async function Header() {
               {link.label}
             </Link>
           ))}
+          {user && (
+            <Link href="/profile" className="nav-link">
+              Profile
+            </Link>
+          )}
         </nav>
 
         <div className="hidden items-center gap-2.5 md:flex">
