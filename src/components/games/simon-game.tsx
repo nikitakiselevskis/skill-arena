@@ -28,7 +28,7 @@ export function SimonGame({ initialBest = null }: { initialBest?: number | null 
   const [status, setStatus] = useState("Watch the sequence, then repeat it.");
   const startedAtRef = useRef(0);
   const playTokenRef = useRef(0);
-  const { best, submit, saveState, saveError, resetSaveState } = useGameScore("simon", "higher", initialBest);
+  const { best, submit, saveState, saveError, resetSaveState, resultAttempt } = useGameScore("simon", "higher", initialBest);
 
   const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -122,19 +122,27 @@ export function SimonGame({ initialBest = null }: { initialBest?: number | null 
   }
 
   if (phase === "complete") {
+    // One wrong input ends the run, so accuracy is correct presses over attempts made.
+    const sequenceAccuracy = (totalCorrectInputs + 1) > 0
+      ? (totalCorrectInputs / (totalCorrectInputs + 1)) * 100
+      : 0;
     return (
       <ResultSummary
+        gameId="simon"
         title="Sequence ended"
         result={`${highestLevel} steps`}
-        game="Simon Says"
+        score={highestLevel}
         onRestart={restart}
         saveState={saveState}
         saveError={saveError}
+        previousBest={resultAttempt?.previousBest ?? null}
+        isNewPersonalBest={resultAttempt?.isNewPersonalBest ?? false}
+        metrics={{ level: highestLevel }}
         stats={[
-          { label: "Highest level", value: String(highestLevel) },
-          { label: "Correct inputs", value: String(totalCorrectInputs) },
+          { label: "Level", value: String(highestLevel) },
+          { label: "Sequence", value: `${highestLevel} steps` },
+          { label: "Accuracy", value: `${sequenceAccuracy.toFixed(0)}%` },
           { label: "Duration", value: `${(durationMs / 1000).toFixed(1)} s` },
-          { label: "Personal best", value: best === null ? "First run" : `${Math.round(best)} steps` },
         ]}
       />
     );
@@ -146,7 +154,7 @@ export function SimonGame({ initialBest = null }: { initialBest?: number | null 
         <span>{phase === "idle" ? "Memory sequence" : `Level ${Math.max(sequence.length, 1)}`}</span>
         <span>{best === null ? "No personal best yet" : `PB ${Math.round(best)} steps`}</span>
       </div>
-      <div className="card rounded-2xl p-5 sm:p-8">
+      <div className="card rounded-[1.5rem] p-5 sm:p-8">
         <div className="mb-8 text-center" aria-live="polite">
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-rose-300">
             {phase === "showing" ? "Watch carefully" : phase === "input" ? "Your turn" : "Ready"}
@@ -168,7 +176,7 @@ export function SimonGame({ initialBest = null }: { initialBest?: number | null 
               disabled={phase !== "input"}
               onClick={() => void handlePad(pad.id)}
               aria-label={`${pad.label} pad`}
-              className={`min-h-28 rounded-2xl border border-white/10 font-semibold transition duration-150 disabled:cursor-not-allowed disabled:opacity-70 sm:min-h-32 ${pad.className} ${
+              className={`min-h-28 rounded-[1.125rem] border border-white/10 font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition duration-150 disabled:cursor-not-allowed disabled:opacity-70 sm:min-h-32 ${pad.className} ${
                 activePad === pad.id ? `${pad.active} scale-[0.98]` : ""
               }`}
             >

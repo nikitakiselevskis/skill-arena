@@ -61,7 +61,7 @@ export function QuickMathGame({ initialBest = null }: { initialBest?: number | n
   const answeringRef = useRef(false);
   const correctRef = useRef(0);
   const incorrectRef = useRef(0);
-  const { best, submit, saveState, saveError, resetSaveState } = useGameScore("quick_math", "higher", initialBest);
+  const { best, submit, saveState, saveError, resetSaveState, resultAttempt } = useGameScore("quick_math", "higher", initialBest);
 
   const finish = useCallback(() => {
     setPhase("complete");
@@ -140,21 +140,31 @@ export function QuickMathGame({ initialBest = null }: { initialBest?: number | n
   const secondsLeft = useMemo(() => (remainingMs / 1000).toFixed(1), [remainingMs]);
 
   if (phase === "complete") {
+    const averageAnswerMs = totalAnswered > 0 ? DURATION_MS / totalAnswered : null;
     return (
       <ResultSummary
+        gameId="quick_math"
         title="Quick Math complete"
         result={`${correct} correct`}
-        game="Quick Math"
+        score={correct}
         onRestart={restart}
         saveState={saveState}
         saveError={saveError}
+        previousBest={resultAttempt?.previousBest ?? null}
+        isNewPersonalBest={resultAttempt?.isNewPersonalBest ?? false}
+        metrics={{
+          accuracy,
+          correct,
+          incorrect,
+        }}
         stats={[
           { label: "Correct", value: String(correct) },
-          { label: "Incorrect", value: String(incorrect) },
-          { label: "Total answered", value: String(totalAnswered) },
+          { label: "Wrong", value: String(incorrect) },
           { label: "Accuracy", value: `${accuracy.toFixed(1)}%` },
-          { label: "Duration", value: "30.0 s" },
-          { label: "Personal best", value: best === null ? "First run" : `${Math.round(best)} correct` },
+          {
+            label: "Avg answer",
+            value: averageAnswerMs === null ? "—" : `${Math.round(averageAnswerMs)} ms`,
+          },
         ]}
       />
     );
@@ -166,7 +176,7 @@ export function QuickMathGame({ initialBest = null }: { initialBest?: number | n
         <span>{phase === "playing" ? `${secondsLeft}s left` : "30-second sprint"}</span>
         <span>{best === null ? "No personal best yet" : `PB ${Math.round(best)} correct`}</span>
       </div>
-      <div className="card rounded-2xl p-5 sm:p-8">
+      <div className="card rounded-[1.5rem] p-5 sm:p-8">
         {phase === "idle" ? (
           <div className="py-10 text-center">
             <h2 className="text-3xl font-semibold tracking-tight">Solve as many as you can</h2>
@@ -182,7 +192,7 @@ export function QuickMathGame({ initialBest = null }: { initialBest?: number | n
               <span className="font-mono text-zinc-300">{secondsLeft}s</span>
               <span>Misses {incorrect}</span>
             </div>
-            <div className="mb-8 grid place-items-center rounded-2xl border border-white/[0.08] bg-black/20 px-4 py-14">
+            <div className="mb-8 grid place-items-center rounded-[1.125rem] border border-white/[0.08] bg-black/20 px-4 py-14 shadow-[inset_0_1px_0_rgba(255,255,255,0.03)]">
               <p className="font-mono text-5xl font-medium tracking-tight sm:text-6xl">{problem.prompt}</p>
             </div>
             <div className="grid grid-cols-2 gap-3">

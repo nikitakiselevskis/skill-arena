@@ -19,7 +19,7 @@ export function AimGame({ initialBest = null }: { initialBest?: number | null })
   const [hits, setHits] = useState(0);
   const [misses, setMisses] = useState(0);
   const [duration, setDuration] = useState(0);
-  const { best, submit, saveState, saveError, resetSaveState } = useGameScore("aim", "lower", initialBest);
+  const { best, submit, saveState, saveError, resetSaveState, resultAttempt } = useGameScore("aim", "lower", initialBest);
 
   const moveTarget = useCallback(() => {
     const arena = arenaRef.current;
@@ -78,17 +78,21 @@ export function AimGame({ initialBest = null }: { initialBest?: number | null })
   if (phase === "complete") {
     return (
       <ResultSummary
+        gameId="aim"
         title="Course cleared"
         result={`${(duration / 1000).toFixed(2)} s`}
-        game="Aim"
+        score={duration}
         onRestart={start}
         saveState={saveState}
         saveError={saveError}
+        previousBest={resultAttempt?.previousBest ?? null}
+        isNewPersonalBest={resultAttempt?.isNewPersonalBest ?? false}
+        metrics={{ accuracy, misses }}
         stats={[
-          { label: "Average / target", value: `${Math.round(duration / TARGETS)} ms` },
           { label: "Accuracy", value: `${accuracy.toFixed(1)}%` },
+          { label: "Hits", value: String(hits) },
           { label: "Misses", value: String(misses) },
-          { label: "Personal best", value: best === null ? "First run" : `${(best / 1000).toFixed(2)} s` },
+          { label: "Time", value: `${(duration / 1000).toFixed(2)} s` },
         ]}
       />
     );
@@ -108,7 +112,7 @@ export function AimGame({ initialBest = null }: { initialBest?: number | null })
           setMisses(missesRef.current);
         }}
         onDragStart={(event) => event.preventDefault()}
-        className="relative min-h-[440px] touch-manipulation select-none overflow-hidden rounded-2xl border border-white/[0.09] bg-[#0e1015] sm:min-h-[540px]"
+        className="relative min-h-[440px] touch-manipulation select-none overflow-hidden rounded-[1.5rem] border border-white/[0.09] bg-[#0e1015] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] sm:min-h-[540px]"
       >
         <div className="pointer-events-none absolute inset-0 grid-fade opacity-50" />
         {phase === "idle" ? (

@@ -1,8 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ResultSummary } from "@/components/result-summary";
 import { useGameScore } from "@/hooks/use-game-score";
+import { consistencyMs } from "@/lib/result-feedback";
 
 const TOTAL_ROUNDS = 10;
 type Phase = "idle" | "waiting" | "ready" | "between" | "complete";
@@ -14,7 +15,7 @@ export function MultiReactionGame({ initialBest = null }: { initialBest?: number
   const [flashMessage, setFlashMessage] = useState<string | null>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const readyAtRef = useRef(0);
-  const { best, submit, saveState, saveError, resetSaveState } = useGameScore("multi_reaction", "lower", initialBest);
+  const { best, submit, saveState, saveError, resetSaveState, resultAttempt } = useGameScore("multi_reaction", "lower", initialBest);
 
   const clearTimer = useCallback(() => {
     if (timerRef.current) {
@@ -92,23 +93,32 @@ export function MultiReactionGame({ initialBest = null }: { initialBest?: number
   const fastest = times.length ? Math.min(...times) : 0;
   const slowest = times.length ? Math.max(...times) : 0;
   const currentRound = Math.min(times.length + 1, TOTAL_ROUNDS);
+  const spread = useMemo(() => consistencyMs(times), [times]);
 
   if (phase === "complete") {
     return (
       <ResultSummary
+        gameId="multi_reaction"
         title="Multi Reaction complete"
         result={`${Math.round(average)} ms`}
-        game="Multi Reaction"
+        score={average}
         onRestart={restart}
         saveState={saveState}
         saveError={saveError}
+        previousBest={resultAttempt?.previousBest ?? null}
+        isNewPersonalBest={resultAttempt?.isNewPersonalBest ?? false}
+        metrics={{
+          fastestMs: times.length ? fastest : undefined,
+          consistencyMs: spread ?? undefined,
+          validRounds: times.length,
+          totalRounds: TOTAL_ROUNDS,
+          falseStarts,
+        }}
         stats={[
           { label: "Average", value: `${Math.round(average)} ms` },
           { label: "Fastest", value: `${Math.round(fastest)} ms` },
           { label: "Slowest", value: `${Math.round(slowest)} ms` },
-          { label: "False starts", value: String(falseStarts) },
-          { label: "Personal best", value: best === null ? "First run" : `${Math.round(best)} ms` },
-          { label: "Rounds", value: `${TOTAL_ROUNDS} / ${TOTAL_ROUNDS}` },
+          { label: "Consistency", value: spread === null ? "—" : `±${Math.round(spread)} ms` },
         ]}
       />
     );
@@ -128,7 +138,7 @@ export function MultiReactionGame({ initialBest = null }: { initialBest?: number
         <span>{best === null ? "No personal best yet" : `PB ${Math.round(best)} ms`}</span>
       </div>
       {phase === "idle" && (
-        <div className="mb-4 rounded-2xl border border-white/[0.08] bg-white/[0.02] p-4 text-sm leading-6 text-zinc-400">
+        <div className="mb-4 rounded-[1.125rem] border border-white/[0.08] bg-white/[0.02] p-4 text-sm leading-6 text-zinc-400 shadow-[inset_0_1px_0_rgba(255,255,255,0.03)]">
           Complete {TOTAL_ROUNDS} valid reaction times. Clicking before the green signal counts as a false start and only restarts the current round.
         </div>
       )}
@@ -142,9 +152,9 @@ export function MultiReactionGame({ initialBest = null }: { initialBest?: number
               ? "Waiting for signal. Do not click yet."
               : `${copy[0]}. ${copy[1]}`
         }
-        className={`relative grid min-h-[360px] w-full place-items-center overflow-hidden rounded-2xl border transition-[background-color,border-color,transform] duration-200 sm:min-h-[480px] ${
+        className={`relative grid min-h-[360px] w-full place-items-center overflow-hidden rounded-[1.5rem] border shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] transition-[background-color,border-color,transform,box-shadow] duration-200 sm:min-h-[480px] ${
           phase === "ready"
-            ? "border-lime-300/40 bg-lime-300 text-[#071006] scale-[1.01]"
+            ? "scale-[1.01] border-lime-300/40 bg-lime-300 text-[#071006] shadow-[0_18px_48px_rgba(168,255,120,0.18)]"
             : phase === "waiting"
               ? "border-amber-200/15 bg-amber-100/[0.035]"
               : "border-white/[0.09] bg-[#101218]"

@@ -9,6 +9,12 @@ import { isSupabaseConfigured } from "@/lib/supabase/config";
 
 export type SaveState = "idle" | "saving" | "saved" | "guest" | "error";
 
+export type ResultAttempt = {
+  score: number;
+  previousBest: number | null;
+  isNewPersonalBest: boolean;
+};
+
 export function useGameScore(
   gameId: GameId,
   direction: "lower" | "higher",
@@ -19,10 +25,14 @@ export function useGameScore(
   const [serverBest, setServerBest] = useState(initialBest);
   const [saveState, setSaveState] = useState<SaveState>("idle");
   const [saveError, setSaveError] = useState<string | null>(null);
+  const [resultAttempt, setResultAttempt] = useState<ResultAttempt | null>(null);
   const best = user ? serverBest : localBest;
 
   const submit = useCallback(async (score: number, metadata: Record<string, unknown>) => {
-    const improved = best === null || (direction === "lower" ? score < best : score > best);
+    const previousBest = best;
+    const isNewPersonalBest = previousBest === null
+      || (direction === "lower" ? score < previousBest : score > previousBest);
+    setResultAttempt({ score, previousBest, isNewPersonalBest });
 
     if (!isSupabaseConfigured) {
       submitLocal(score);
@@ -72,7 +82,7 @@ export function useGameScore(
         throw new Error(payload.error ?? `Score save failed with status ${response.status}.`);
       }
 
-      if (improved) setServerBest(score);
+      if (isNewPersonalBest) setServerBest(score);
       setSaveState("saved");
     } catch (error) {
       const message = error instanceof Error ? error.message : "Score saving failed.";
@@ -85,7 +95,15 @@ export function useGameScore(
   const resetSaveState = useCallback(() => {
     setSaveState("idle");
     setSaveError(null);
+    setResultAttempt(null);
   }, []);
 
-  return { best, submit, saveState, saveError, resetSaveState };
+  return {
+    best,
+    submit,
+    saveState,
+    saveError,
+    resetSaveState,
+    resultAttempt,
+  };
 }

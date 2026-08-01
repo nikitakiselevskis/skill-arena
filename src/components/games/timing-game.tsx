@@ -16,7 +16,7 @@ export function TimingGame({ initialBest = null }: { initialBest?: number | null
   const positionRef = useRef(0);
   const directionRef = useRef(1);
   const speedRef = useRef(50);
-  const { best, submit, saveState, saveError, resetSaveState } = useGameScore("timing", "higher", initialBest);
+  const { best, submit, saveState, saveError, resetSaveState, resultAttempt } = useGameScore("timing", "higher", initialBest);
 
   const stopAnimation = useCallback(() => {
     if (rafRef.current !== null) {
@@ -91,26 +91,31 @@ export function TimingGame({ initialBest = null }: { initialBest?: number | null
   const sessionBest = rounds.length ? Math.max(...rounds) : 0;
 
   if (phase === "complete") {
+    const weakest = rounds.length ? Math.min(...rounds) : 0;
     return (
       <ResultSummary
+        gameId="timing"
         title="Timing calibrated"
         result={`${average.toFixed(1)}%`}
-        game="Timing"
+        score={average}
         onRestart={restart}
         saveState={saveState}
         saveError={saveError}
+        previousBest={resultAttempt?.previousBest ?? null}
+        isNewPersonalBest={resultAttempt?.isNewPersonalBest ?? false}
+        metrics={{ bestRound: sessionBest, accuracy: average }}
         stats={[
+          { label: "Average", value: `${average.toFixed(1)}%` },
           { label: "Best round", value: `${sessionBest.toFixed(1)}%` },
-          { label: "Center distance", value: `${((100 - sessionBest) / 2).toFixed(1)}%` },
-          { label: "Personal best", value: best === null ? "First run" : `${best.toFixed(1)}%` },
-          ...rounds.map((value, index) => ({ label: `Round ${index + 1}`, value: `${value.toFixed(1)}%` })),
+          { label: "Weakest", value: `${weakest.toFixed(1)}%` },
+          { label: "Center miss", value: `${((100 - sessionBest) / 2).toFixed(1)}%` },
         ]}
       />
     );
   }
 
   return (
-    <div className="card rounded-2xl p-5 sm:p-8">
+    <div className="card rounded-[1.5rem] p-5 sm:p-8">
       <div className="flex items-center justify-between text-xs text-zinc-500">
         <span>Round {Math.min(rounds.length + 1, 5)} of 5</span>
         <span>{best === null ? "Stop on center" : `PB ${best.toFixed(1)}%`}</span>

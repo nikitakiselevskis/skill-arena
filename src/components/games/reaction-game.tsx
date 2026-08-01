@@ -1,8 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useGameScore } from "@/hooks/use-game-score";
 import { ResultSummary } from "@/components/result-summary";
+import { consistencyMs } from "@/lib/result-feedback";
 
 type Phase = "idle" | "waiting" | "ready" | "between" | "complete";
 
@@ -11,7 +12,7 @@ export function ReactionGame({ initialBest = null }: { initialBest?: number | nu
   const [rounds, setRounds] = useState<(number | null)[]>([]);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const readyAtRef = useRef(0);
-  const { best, submit, saveState, saveError, resetSaveState } = useGameScore("reaction", "lower", initialBest);
+  const { best, submit, saveState, saveError, resetSaveState, resultAttempt } = useGameScore("reaction", "lower", initialBest);
 
   const clearTimer = useCallback(() => {
     if (timerRef.current) {
@@ -75,24 +76,35 @@ export function ReactionGame({ initialBest = null }: { initialBest?: number | nu
   const valid = rounds.filter((item): item is number => item !== null);
   const average = valid.length ? valid.reduce((sum, item) => sum + item, 0) / valid.length : 0;
   const sessionBest = valid.length ? Math.min(...valid) : 0;
+  const sessionSlowest = valid.length ? Math.max(...valid) : 0;
+  const spread = useMemo(() => {
+    const values = rounds.filter((item): item is number => item !== null);
+    return consistencyMs(values);
+  }, [rounds]);
 
   if (phase === "complete") {
     return (
       <ResultSummary
+        gameId="reaction"
         title={valid.length ? "Reaction measured" : "All five were false starts"}
         result={valid.length ? `${Math.round(average)} ms` : "No score"}
-        game="Reaction"
+        score={average}
         onRestart={restart}
         saveState={saveState}
         saveError={saveError}
+        previousBest={resultAttempt?.previousBest ?? null}
+        isNewPersonalBest={resultAttempt?.isNewPersonalBest ?? false}
+        metrics={{
+          fastestMs: valid.length ? sessionBest : undefined,
+          consistencyMs: spread ?? undefined,
+          validRounds: valid.length,
+          totalRounds: 5,
+        }}
         stats={[
-          { label: "Best round", value: valid.length ? `${Math.round(sessionBest)} ms` : "—" },
-          { label: "Valid rounds", value: `${valid.length} / 5` },
-          { label: "Personal best", value: best === null ? "First run" : `${Math.round(best)} ms` },
-          ...rounds.map((round, index) => ({
-            label: `Round ${index + 1}`,
-            value: round === null ? "False start" : `${Math.round(round)} ms`,
-          })),
+          { label: "Average", value: valid.length ? `${Math.round(average)} ms` : "—" },
+          { label: "Fastest", value: valid.length ? `${Math.round(sessionBest)} ms` : "—" },
+          { label: "Slowest", value: valid.length ? `${Math.round(sessionSlowest)} ms` : "—" },
+          { label: "Consistency", value: spread === null ? "—" : `±${Math.round(spread)} ms` },
         ]}
       />
     );
@@ -124,9 +136,9 @@ export function ReactionGame({ initialBest = null }: { initialBest?: number | nu
               ? "Waiting for signal. Do not click yet."
               : `${copy[0]}. ${copy[1]}`
         }
-        className={`relative grid min-h-[360px] w-full place-items-center overflow-hidden rounded-2xl border transition-[background-color,border-color,transform] duration-200 sm:min-h-[480px] ${
+        className={`relative grid min-h-[360px] w-full place-items-center overflow-hidden rounded-[1.5rem] border shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] transition-[background-color,border-color,transform,box-shadow] duration-200 sm:min-h-[480px] ${
           phase === "ready"
-            ? "border-lime-300/40 bg-lime-300 text-[#071006] scale-[1.01]"
+            ? "scale-[1.01] border-lime-300/40 bg-lime-300 text-[#071006] shadow-[0_18px_48px_rgba(168,255,120,0.18)]"
             : phase === "waiting"
               ? "border-amber-200/15 bg-amber-100/[0.035]"
               : "border-white/[0.09] bg-[#101218]"
