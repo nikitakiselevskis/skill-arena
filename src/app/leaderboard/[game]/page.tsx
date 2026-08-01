@@ -21,11 +21,13 @@ export default async function GameLeaderboardPage({ params }: { params: Promise<
   const initial = await getLeaderboard(gameId, "all");
 
   return (
-    <div className="page-shell py-16 sm:py-24">
-      <p className="eyebrow">Global ranking</p>
-      <h1 className="heading-display mt-4 text-5xl sm:text-6xl">{gameLabels[gameId]} elite.</h1>
-      <p className="lede mt-5 max-w-2xl text-lg">One best result per competitor. Every position is earned.</p>
-      <nav className="my-10 flex gap-2.5 overflow-x-auto pb-1" aria-label="Game leaderboards">
+    <div className="page-shell py-14 sm:py-20">
+      <div className="max-w-3xl">
+        <p className="eyebrow">Global ranking</p>
+        <h1 className="heading-display mt-4 text-5xl sm:text-6xl">{gameLabels[gameId]} elite.</h1>
+        <p className="lede mt-5 text-lg">One best result per competitor. Every position is earned.</p>
+      </div>
+      <nav className="my-10 flex gap-2 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Game leaderboards">
         {games.map((item) => (
           <Link
             key={item.id}

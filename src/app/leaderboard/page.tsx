@@ -43,10 +43,17 @@ export default async function LeaderboardPage() {
               <game.Icon className="size-5 text-zinc-400" aria-hidden="true" />
             </div>
             {result.rows.length ? result.rows.slice(0, 3).map((row) => (
-              <LeaderboardRowItem key={row.userId} row={row} gameId={game.id} variant="compact" />
+              <LeaderboardRowItem
+                key={row.userId}
+                row={row}
+                gameId={game.id}
+                variant="compact"
+                showPersonalBest
+              />
             )) : (
-              <div className="px-5 py-12 text-center text-sm text-zinc-500">
-                {result.error ?? "No scores yet. Be the first."}
+              <div className="px-5 py-12 text-center">
+                <p className="text-sm text-zinc-400">{result.error ?? "No scores yet."}</p>
+                <p className="mt-2 text-xs text-zinc-500">Be the first to claim this board.</p>
               </div>
             )}
             <Link
